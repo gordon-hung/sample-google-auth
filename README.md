@@ -1,6 +1,6 @@
-# ghlearning-google-auth-sample
+# sample-google-auth
 
-[![.NET](https://github.com/gordon-hung/ghlearning-google-auth-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-google-auth-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-google-auth-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-google-auth-sample/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/ghlearning-google-auth-sample)
+[![.NET](https://github.com/gordon-hung/sample-google-auth/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-google-auth/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-google-auth) [![codecov](https://codecov.io/gh/gordon-hung/sample-google-auth/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/sample-google-auth)
 
 **English** | [繁體中文](README.zh-TW.md)
 
@@ -15,8 +15,8 @@ After sign-in the application issues and manages its own tokens:
 
 When the cookie has expired or is missing, the user has to go through the full Google sign-in again.
 
-> To observe refresh and expiry quickly by hand, temporarily shorten `AccessTokenLifetime` in `src/GHLearning.GoogleAuthSample.Web/Services/AppAccessTokenIssuer.cs`
-> and `ExpireTimeSpan` in `src/GHLearning.GoogleAuthSample.Web/Program.cs`.
+> To observe refresh and expiry quickly by hand, temporarily shorten `AccessTokenLifetime` in `src/SampleGoogleAuth.Web/Services/AppAccessTokenIssuer.cs`
+> and `ExpireTimeSpan` in `src/SampleGoogleAuth.Web/Program.cs`.
 
 Design document (Chinese): [`docs/superpowers/specs/2026-07-11-google-auth-design.md`](docs/superpowers/specs/2026-07-11-google-auth-design.md)
 Implementation plan (Chinese): [`docs/superpowers/plans/2026-07-11-google-auth-login.md`](docs/superpowers/plans/2026-07-11-google-auth-login.md)
@@ -27,14 +27,14 @@ Implementation plan (Chinese): [`docs/superpowers/plans/2026-07-11-google-auth-l
 2. Go to "APIs & Services" → "Credentials" → "Create credentials" → "OAuth client ID"
 3. Choose "Web application" as the application type
 4. Under "Authorized redirect URIs", add `{the URL you actually run on}/signin-google`
-   (see `applicationUrl` in `src/GHLearning.GoogleAuthSample.Web/Properties/launchSettings.json`,
+   (see `applicationUrl` in `src/SampleGoogleAuth.Web/Properties/launchSettings.json`,
    for example `https://localhost:7252/signin-google`. That file is not in version control, so the port can differ per machine or after scaffolding again.
    It **must match the URL in the browser character for character**, otherwise Google returns `redirect_uri_mismatch`)
 5. Copy the `Client ID` and `Client Secret`
 
 ## Configure secrets (User Secrets)
 
-Run in `src/GHLearning.GoogleAuthSample.Web`:
+Run in `src/SampleGoogleAuth.Web`:
 
 ```bash
 dotnet user-secrets init
@@ -48,7 +48,7 @@ only an actual Google sign-in fails, because the client does not exist.
 ## Run
 
 ```bash
-dotnet run --project src/GHLearning.GoogleAuthSample.Web
+dotnet run --project src/SampleGoogleAuth.Web
 ```
 
 Open the URL shown in the console; you are redirected to the sign-in page.

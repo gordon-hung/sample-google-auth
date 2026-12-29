@@ -1,6 +1,6 @@
-# ghlearning-google-auth-sample
+# sample-google-auth
 
-[![.NET](https://github.com/gordon-hung/ghlearning-google-auth-sample/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/ghlearning-google-auth-sample/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/ghlearning-google-auth-sample) [![codecov](https://codecov.io/gh/gordon-hung/ghlearning-google-auth-sample/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/ghlearning-google-auth-sample)
+[![.NET](https://github.com/gordon-hung/sample-google-auth/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-google-auth/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/gordon-hung/sample-google-auth) [![codecov](https://codecov.io/gh/gordon-hung/sample-google-auth/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/sample-google-auth)
 
 [English](README.md) | **繁體中文**
 
@@ -15,8 +15,8 @@ Google 僅用於一次性取得使用者身份（email/name/picture），
 
 Cookie 過期或不存在時，需重新走一次完整的 Google 登入流程。
 
-> 若要快速手動觀察重刷與過期行為，可暫時縮短 `src/GHLearning.GoogleAuthSample.Web/Services/AppAccessTokenIssuer.cs` 的 `AccessTokenLifetime`
-> 與 `src/GHLearning.GoogleAuthSample.Web/Program.cs` 的 `ExpireTimeSpan`。
+> 若要快速手動觀察重刷與過期行為，可暫時縮短 `src/SampleGoogleAuth.Web/Services/AppAccessTokenIssuer.cs` 的 `AccessTokenLifetime`
+> 與 `src/SampleGoogleAuth.Web/Program.cs` 的 `ExpireTimeSpan`。
 
 設計文件：[`docs/superpowers/specs/2026-07-11-google-auth-design.md`](docs/superpowers/specs/2026-07-11-google-auth-design.md)
 實作計畫：[`docs/superpowers/plans/2026-07-11-google-auth-login.md`](docs/superpowers/plans/2026-07-11-google-auth-login.md)
@@ -27,14 +27,14 @@ Cookie 過期或不存在時，需重新走一次完整的 Google 登入流程�
 2. 進入「API 和服務」→「憑證」→「建立憑證」→「OAuth 用戶端 ID」
 3. 應用程式類型選擇「網頁應用程式」
 4. 在「已授權的重新導向 URI」加入：`{你實際執行的網址}/signin-google`
-   （實際網址請看 `src/GHLearning.GoogleAuthSample.Web/Properties/launchSettings.json` 的 `applicationUrl`，
+   （實際網址請看 `src/SampleGoogleAuth.Web/Properties/launchSettings.json` 的 `applicationUrl`，
    例如 `https://localhost:7252/signin-google`。此檔案不進版控，每台機器 / 每次重新 scaffold 產生的埠號可能不同，
    **必須和瀏覽器實際造訪的網址逐字元一致**，否則會出現 `redirect_uri_mismatch` 錯誤）
 5. 建立完成後取得 `Client ID` 與 `Client Secret`
 
 ## 設定機密資訊（User Secrets）
 
-於 `src/GHLearning.GoogleAuthSample.Web` 目錄下執行：
+於 `src/SampleGoogleAuth.Web` 目錄下執行：
 
 ```bash
 dotnet user-secrets init
@@ -48,7 +48,7 @@ dotnet user-secrets set "Google:ClientSecret" "<你的 Client Secret>"
 ## 執行專案
 
 ```bash
-dotnet run --project src/GHLearning.GoogleAuthSample.Web
+dotnet run --project src/SampleGoogleAuth.Web
 ```
 
 瀏覽器造訪主控台顯示的網址，會自動導向登入頁。
