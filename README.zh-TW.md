@@ -1,6 +1,6 @@
 # sample-google-auth
 
-[![.NET](https://github.com/gordon-hung/sample-google-auth/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-google-auth/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-google-auth) [![codecov](https://codecov.io/gh/gordon-hung/sample-google-auth/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/sample-google-auth)
+[![.NET](https://github.com/gordon-hung/sample-google-auth/actions/workflows/dotnet.yml/badge.svg)](https://github.com/gordon-hung/sample-google-auth/actions/workflows/dotnet.yml) [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue)](https://deepwiki.com/gordon-hung/sample-google-auth) [![codecov](https://codecov.io/gh/gordon-hung/sample-google-auth/graph/badge.svg?token=DdVkrafzsW)](https://codecov.io/gh/gordon-hung/sample-google-auth) [![Quality gate status](https://sonarcloud.io/api/project_badges/measure?project=gordon-hung_sample-google-auth&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=gordon-hung_sample-google-auth)
 
 [English](README.md) | **繁體中文**
 
